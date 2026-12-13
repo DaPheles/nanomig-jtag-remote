@@ -1,0 +1,3 @@
+[submodule "companion/FPGA-Companion"]
+	path = companion/FPGA-Companion
+	url = https://github.com/MiSTle-Dev/FPGA-Companion.git
