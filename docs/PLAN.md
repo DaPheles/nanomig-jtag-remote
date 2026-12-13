@@ -243,7 +243,7 @@ submodules to `companion/FPGA-Companion`, local branch `pc-jtag`) on the FreeRTO
   Settings via environment: `NANOMIG_UDP_PORT`, `NANOMIG_VERBOSE=1` (logs IRQs, LEDs).
 - libusb is opened before the scheduler with all signals blocked, so libusb's own threads
   never receive the POSIX port's SIGALRM tick.
-- One patch to the Companion (`linux/fpga-companion-bulk-spi.patch`, 4 files): new
+- One change to the Companion (commit on branch `pc-jtag` of the fork DaPheles/FPGA-Companion, 4 files): new
   `mcu_hw_spi_tx_buf` / `mcu_hw_spi_rx_buf` in `mcu_hw.h` (inline byte loops unless a port
   defines `MCU_HW_SPI_BULK`, so MCU builds are unchanged), used for sector data, ROM upload
   chunks, OSD tiles and the HID key/mouse/joystick messages.
@@ -306,7 +306,7 @@ jtag-remote/
 ├── companion/                  C2/C3: PC as FPGA Companion
 │   ├── jtaglink.c, mcu_hw_jtag.c   libusb JTAG link + Companion SPI layer; jl_test.c = link test
 │   ├── linux/                      Makefile, mcu_hw_linux.c, FreeRTOSConfig.h, board.h, patch
-│   └── FPGA-Companion/             upstream clone + submodules (branch pc-jtag = the patch)
+│   └── FPGA-Companion/             submodule: fork DaPheles/FPGA-Companion, branch pc-jtag
 └── .venv/                      host Python: pyftdi, pygame
 ```
 

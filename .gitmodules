@@ -1,3 +1,8 @@
 [submodule "companion/FPGA-Companion"]
 	path = companion/FPGA-Companion
-	url = https://github.com/MiSTle-Dev/FPGA-Companion.git
+	url = https://github.com/DaPheles/FPGA-Companion.git
+	branch = pc-jtag
+[submodule "NanoMig"]
+	path = NanoMig
+	url = https://github.com/DaPheles/NanoMig.git
+	branch = jtag-bridge

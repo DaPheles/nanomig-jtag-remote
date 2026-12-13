@@ -8,7 +8,7 @@
 #   ./remote.sh --dry-run       no board needed; other options: ./remote.sh --help
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-pnr="$here/../NanoMig/src/impl/pnr"
+pnr="$here/NanoMig/src/impl/pnr"
 py="$here/.venv/bin/python"
 companion_dir="$here/companion/linux"
 companion_bin="$companion_dir/nanomig-companion"

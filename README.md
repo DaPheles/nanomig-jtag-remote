@@ -30,6 +30,13 @@ Companion's job:
 
 Tested with a Tang Nano 20K (PCB 3921) on Ubuntu 22.04, NanoMig `645a907` and FPGA‑Companion `4e42c61`.
 
+Both upstream projects are used as **forks with small changes**, included as git submodules:
+
+| Submodule | Fork, branch | Change on top of upstream |
+|---|---|---|
+| `NanoMig/` | [DaPheles/NanoMig](https://github.com/DaPheles/NanoMig), `jtag-bridge` | build options `jtagmcu` / `jtaghid` (JTAG bridge), only needed to build the core |
+| `companion/FPGA-Companion/` | [DaPheles/FPGA-Companion](https://github.com/DaPheles/FPGA-Companion), `pc-jtag` | bulk SPI calls `mcu_hw_spi_tx_buf` / `rx_buf` |
+
 ## What you need
 
 - Tang Nano 20K, USB‑C **data** cable, HDMI screen, micro SD card (FAT32).
@@ -45,7 +52,8 @@ Tested with a Tang Nano 20K (PCB 3921) on Ubuntu 22.04, NanoMig `645a907` and FP
 ## Quick start
 
 ```bash
-# 1. get the code (the FPGA Companion sources come as a submodule, fetched in step 4)
+# 1. get the code (submodules are fetched when needed: the Companion in step 4,
+#    NanoMig only if you build the core yourself)
 git clone <this repository> jtag-remote && cd jtag-remote
 
 # 2. USB access without root, once. Replug the board afterwards.
@@ -106,8 +114,8 @@ and no AT modem**. To go back to the stock core, flash a NanoMig release bitstre
 
 Full design notes, protocol and measurements are in [docs/PLAN.md](docs/PLAN.md).
 
-- **FPGA:** [`nanomig/nanomig-jtag-bridge.patch`](nanomig/nanomig-jtag-bridge.patch) adds
-  `misc/jtag_mcu.v` to NanoMig. It sits on the Gowin `GW_JTAG` primitive (user instruction
+- **FPGA:** the [NanoMig fork](https://github.com/DaPheles/NanoMig/tree/jtag-bridge) adds
+  `misc/jtag_mcu.v`. It sits on the Gowin `GW_JTAG` primitive (user instruction
   `0x42`) and replays the Companion's SPI transactions, as 16‑bit symbols, into the same
   targets that `mcu_spi.v` serves (system, HID, OSD, SD card). Replies and the Companion
   interrupt line travel back in the same JTAG scans. Build option: `jtagmcu`. The older
@@ -115,25 +123,25 @@ Full design notes, protocol and measurements are in [docs/PLAN.md](docs/PLAN.md)
 - **USB/JTAG link:** [`companion/jtaglink.c`](companion/jtaglink.c) drives the BL616's
   FT2232 emulation with plain libusb (MPSSE). A transaction round trip is about 0.15 ms,
   and a 512‑byte sector takes about 4.5 ms.
-- **Companion on Linux:** [`companion/linux/`](companion/linux) builds the unmodified
+- **Companion on Linux:** [`companion/linux/`](companion/linux) builds the
   FPGA‑Companion sources on the FreeRTOS POSIX port with a new hardware layer,
   `mcu_hw_linux.c`:
   - SPI goes over the JTAG link, and the FPGA interrupt is polled every 2 ms.
   - Input arrives as UDP packets on `127.0.0.1:5577` (USB boot keyboard reports, mouse,
     joystick) and goes through the Companion's own HID code.
-  - One small patch,
-    [`fpga-companion-bulk-spi.patch`](companion/linux/fpga-companion-bulk-spi.patch), adds
-    bulk SPI calls, so sectors and OSD updates take one USB round trip instead of one per byte.
+  - The only change to the Companion itself (in the
+    [fork](https://github.com/DaPheles/FPGA-Companion/tree/pc-jtag)) adds bulk SPI calls, so
+    sectors and OSD updates take one USB round trip instead of one per byte.
 - **Front end:** [`tools/nanomig_remote.py`](tools/nanomig_remote.py) is a pygame window
   that captures input and sends it to the Companion.
 
 ## Building the core yourself
 
 ```bash
-scripts/setup_nanomig.sh                        # clones NanoMig to ../NanoMig and applies the patch
+git submodule update --init NanoMig              # the NanoMig fork (build_core.sh also does this)
 scripts/install_gowin.sh ~/Downloads/Gowin_V1.9.12.04_linux.tar.gz   # Gowin EDA, free account at gowinsemi.com
 scripts/build_core.sh nano20k aga jtagmcu       # runs Gowin headless in Docker (takes a while)
-scripts/fpga.sh flash ../NanoMig/src/impl/pnr/nanomig_tang_nano20k_aga_jtagmcu.fs
+scripts/fpga.sh flash NanoMig/src/impl/pnr/nanomig_tang_nano20k_aga_jtagmcu.fs
 ```
 
 - `install_gowin.sh` uses Sipeed's public floating license server, as NanoMig's CI does.
@@ -178,10 +186,10 @@ requirements.txt           Python packages for the remote window (installed into
 prebuilt/                  jtagmcu core bitstream (xz) + SHA256SUMS
 examples/amiga.ini         SD card settings template
 udev/                      USB permissions for the Tang Nano 20K
-nanomig/                   NanoMig patch: jtag_mcu.v, jtag_hid.v, top.sv, build.tcl, SDC
+NanoMig/                   NanoMig fork with the JTAG bridge (git submodule, for building the core)
 companion/                 JTAG link (jtaglink.c), Companion SPI layer (mcu_hw_jtag.c), jl_test
-companion/linux/           FPGA Companion for Linux: Makefile, mcu_hw_linux.c, configs, patch
-companion/FPGA-Companion/  upstream sources (git submodule)
+companion/linux/           FPGA Companion for Linux: Makefile, mcu_hw_linux.c, configs
+companion/FPGA-Companion/  FPGA Companion fork with the bulk SPI calls (git submodule)
 tools/                     remote window, Python JTAG tools (status, OSD test, benchmarks)
 tests/                     unit tests of the remote's input logic
 sim/                       Icarus Verilog test benches + GW_JTAG model
@@ -206,5 +214,5 @@ run `companion/jl_test status`; `bench` and `osd` are further tests.
 ## License
 
 GPL-3.0, see [LICENSE](LICENSE), the same license as NanoMig and the FPGA Companion. The
-prebuilt bitstream is NanoMig `645a907` with [`nanomig/nanomig-jtag-bridge.patch`](nanomig/nanomig-jtag-bridge.patch)
-applied. FreeRTOS (MIT) and u8g2 (BSD-2-Clause) keep their own licenses.
+prebuilt bitstream is built from the `NanoMig` submodule commit
+([DaPheles/NanoMig](https://github.com/DaPheles/NanoMig), branch `jtag-bridge`). FreeRTOS (MIT) and u8g2 (BSD-2-Clause) keep their own licenses.
