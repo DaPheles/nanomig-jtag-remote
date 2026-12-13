@@ -202,3 +202,9 @@ run `companion/jl_test status`; `bench` and `osd` are further tests.
 - [FreeRTOS](https://github.com/FreeRTOS/FreeRTOS-Kernel) (POSIX port) and
   [u8g2](https://github.com/olikraus/u8g2), via the Companion's submodules.
 - The idea of using `GW_JTAG` on this board: retroramblings.net, "JTAG on the Tang Nano 20k".
+
+## License
+
+GPL-3.0, see [LICENSE](LICENSE), the same license as NanoMig and the FPGA Companion. The
+prebuilt bitstream is NanoMig `645a907` with [`nanomig/nanomig-jtag-bridge.patch`](nanomig/nanomig-jtag-bridge.patch)
+applied. FreeRTOS (MIT) and u8g2 (BSD-2-Clause) keep their own licenses.
