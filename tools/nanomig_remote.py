@@ -278,7 +278,7 @@ def main():
         sys.exit(f"error: {e}")
     except Exception as e:
         sys.exit(f"error: cannot open the board ({e}).\n"
-                 "Is it plugged in, and is the udev rule installed (jtag-remote/udev)?")
+                 "Is it plugged in, and is the udev rule installed (nanomig-jtag-remote/udev)?")
 
     pygame.init()
     screen = pygame.display.set_mode((720, 360))

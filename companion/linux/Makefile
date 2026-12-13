@@ -1,4 +1,4 @@
-# FPGA Companion for a Linux PC, talking to NanoMig over JTAG (jtag-remote step C3)
+# FPGA Companion for a Linux PC, talking to NanoMig over JTAG (nanomig-jtag-remote step C3)
 #
 #   make            builds ./nanomig-companion
 #

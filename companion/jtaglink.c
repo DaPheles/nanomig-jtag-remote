@@ -2,7 +2,7 @@
  * jtaglink.c - see jtaglink.h
  *
  * USB: libusb-1.0, FTDI vendor requests and MPSSE. Board quirks (measured, see
- * jtag-remote/docs/PLAN.md):
+ * nanomig-jtag-remote/docs/PLAN.md):
  *  - the BL616 rejects MPSSE opcodes 0x2C/0x2E/0x8E; only 0x39 0x3B 0x4B 0x6B 0x86 0x80 0x85 0x87 used
  *  - it poses as a full-speed FT2232 but sends 512-byte packets (2 status bytes each)
  *  - latency timer 1 ms, else reads over ~512 bytes stall for 16 ms

@@ -290,7 +290,7 @@ could only be reprogrammed after a flash erase. If M2 fails:
 ## 3. Directory layout
 
 ```
-jtag-remote/
+nanomig-jtag-remote/
 ├── docs/PLAN.md                this file
 ├── docker/Dockerfile           nanomig-dev: iverilog, verilator, gtkwave, pyftdi, cocotb
 ├── docker/gowin/Dockerfile     nanomig-gowin: Gowin EDA runtime libs + grc (EDA mounted from ~/gowin)

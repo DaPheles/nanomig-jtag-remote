@@ -1,4 +1,4 @@
-# PC-side FPGA Companion for NanoMig over JTAG (jtag-remote steps C2/C3)
+# PC-side FPGA Companion for NanoMig over JTAG (nanomig-jtag-remote steps C2/C3)
 CFLAGS  ?= -O2 -g -Wall -Wextra
 LDLIBS  += -lusb-1.0
 

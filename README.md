@@ -54,7 +54,7 @@ Both upstream projects are used as **forks with small changes**, included as git
 ```bash
 # 1. get the code (submodules are fetched when needed: the Companion in step 4,
 #    NanoMig only if you build the core yourself)
-git clone <this repository> jtag-remote && cd jtag-remote
+git clone https://github.com/DaPheles/nanomig-jtag-remote.git && cd nanomig-jtag-remote
 
 # 2. USB access without root, once. Replug the board afterwards.
 sudo cp udev/60-tang-nano20k.rules /etc/udev/rules.d/ && sudo udevadm control --reload
