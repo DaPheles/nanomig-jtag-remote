@@ -1,0 +1,5 @@
+# Tang Nano 20K BL616 USB-JTAG (FT2232 emulation): usable without root by the logged-in user
+# (uaccess) and by members of plugdev.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6010", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+# BL616 bootloader (UPDATE button)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="349b", ATTRS{idProduct}=="6160", MODE="0660", GROUP="plugdev", TAG+="uaccess"

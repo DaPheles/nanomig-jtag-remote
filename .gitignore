@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# C builds
+*.o
+companion/jl_test
+companion/linux/build/
+companion/linux/nanomig-companion
+companion/linux/companion.log
+
+# Gowin build output of the test designs
+rtl/*/impl/
